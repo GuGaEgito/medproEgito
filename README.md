@@ -109,6 +109,19 @@ docker compose up -d db
 ## Deploy no Render
 
 A aplicação lê o banco das variáveis de ambiente `DB_URL`, `DB_USER` e `DB_PASSWORD`, e a porta de `PORT`.
+`DB_URL` pode vir no formato JDBC (`jdbc:postgresql://host:5432/banco`) ou no formato do Render
+(`postgresql://usuario:senha@host/banco`): a classe `DatabaseUrlEnvironmentPostProcessor` converte automaticamente.
+
+### Opção A: Blueprint (mais rápido)
+
+O arquivo `render.yaml` cria o PostgreSQL e o Web Service (Docker) na mesma região (Oregon), já com as variáveis ligadas ao banco.
+
+1. No Render: **New > Blueprint**.
+2. Conecte o GitHub (ou cole o link público do repositório) e escolha este repositório.
+3. Clique em **Apply**. Aguarde o banco e depois a API ficarem *Live*.
+4. A URL base aparece na página do serviço `medpro-api` (ex.: `https://medpro-api.onrender.com`).
+
+### Opção B: manual
 
 1. **Banco:** no Render, *New > PostgreSQL*. Escolha um nome (ex.: `medpro-db`), a **região** (ex.: Ohio) e o plano Free. Crie.
 2. Na página do banco, em *Connections*, anote: **Hostname** (interno), **Port**, **Database**, **Username** e **Password**.

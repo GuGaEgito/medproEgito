@@ -1,0 +1,31 @@
+# Blueprint do Render: cria o banco PostgreSQL e a API na mesma região.
+# No Render: New > Blueprint > selecione este repositório > Apply.
+databases:
+  - name: medpro-db
+    databaseName: medpro
+    user: medpro
+    plan: free
+    region: oregon
+
+services:
+  - type: web
+    name: medpro-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DB_URL
+        fromDatabase:
+          name: medpro-db
+          property: connectionString
+      - key: DB_USER
+        fromDatabase:
+          name: medpro-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: medpro-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
