@@ -1,0 +1,41 @@
+### Requisições de exemplo (extensão REST Client do VS Code ou IntelliJ).
+### Troque @base pela URL do Render para testar a API publicada.
+@base = http://localhost:8080
+
+### 1) Login (única rota pública) - copie o token da resposta
+# @name login
+POST {{base}}/login
+Content-Type: application/json
+
+{ "login": "admin@medpro.com", "senha": "medpro123" }
+
+###
+@token = {{login.response.body.token}}
+
+### 2) Agendar consulta escolhendo o médico
+POST {{base}}/consultas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "idMedico": 1, "idPaciente": 1, "data": "2027-03-01T10:00" }
+
+### 3) Agendar consulta sem médico (o sistema sorteia um disponível)
+POST {{base}}/consultas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "idPaciente": 2, "data": "2027-03-01T10:00" }
+
+### 4) Listar consultas (paginado, ordenado por data)
+GET {{base}}/consultas?page=0&size=10
+Authorization: Bearer {{token}}
+
+### 5) Cancelar consulta (motivo: PACIENTE_DESISTIU, MEDICO_CANCELOU ou OUTROS)
+DELETE {{base}}/consultas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "idConsulta": 1, "motivo": "PACIENTE_DESISTIU" }
+
+### 6) Sem token -> 401
+GET {{base}}/consultas

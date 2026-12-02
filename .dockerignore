@@ -1,0 +1,11 @@
+target/
+.git/
+.gitignore
+.idea/
+.vscode/
+*.iml
+.env
+*.log
+docker-compose.yml
+README.md
+requisicoes.http
